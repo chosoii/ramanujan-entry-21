@@ -1,12 +1,22 @@
-# Ramanujan’s Notebook II · Chapter VII, Entry 21
+# Ramanujan’s binomial recursion in Lean 4
 
-**Research draft · Lean 4.19.0 · Mathlib v4.19.0**
+**Srinivasa Ramanujan’s second notebook · Chapter VII (Chapter 7), Entry 21 · Page 87**
 
-[Read the five-page paper](paper/Entry21.pdf) · [Literature review](docs/literature.md) · [Theorem audit](verification/axioms.txt)
+[![Check Entry 21](https://github.com/chosoii/ramanujan-entry-21/actions/workflows/lean.yml/badge.svg)](https://github.com/chosoii/ramanujan-entry-21/actions/workflows/lean.yml)  
+Research draft · Lean 4.19.0 · Mathlib v4.19.0 · Independent academic review pending
 
-What do the successive superscripts in the handwritten recursion mean? This project reads them as derivative orders. Under that interpretation the stages give the coefficients of a centered binomial average. The proof follows Ramanujan’s suggested exponential substitution.
+[Read the five-page paper](paper/Entry21.pdf) · [Browse the Lean proofs](Entry21/) · [Check the literature review](docs/literature.md) · [Inspect the axiom audit](verification/axioms.txt)
 
-The distinction between collecting terms and summing stage by stage matters. With three trials, x = 1/2 and the Taylor data of exp((z−1)²), the first nontrivial stage diverges while grouping terms by total derivative order gives (14e + 12 + e⁴)/27.
+What do the superscripts $r, 2r, 3r$ mean in [Ramanujan’s handwritten recursion](paper/Entry21.png)? In their [1983 paper, pp. 89–90](https://mathweb.ucsd.edu/~revans/Chapter7.pdf#page=23), Bruce Berndt and Ronald Evans explain that they could not connect the recursion to the binomial sum in equation (57).
+
+This AI-assisted research project tests one interpretation. If the superscripts denote **orders of differentiation**, Ramanujan’s suggested exponential substitution turns the recursion into a product of differential operators. The coefficients in the exponent come from the cumulants of the binomial distribution. Expanding the product recovers the centered moments in Berndt and Evans’s equation (59).
+
+## What the formal proofs establish
+
+- **Polynomial identity.** The recursion gives the binomial average for every polynomial. See the [coefficient proof](Entry21/Limit.lean) and [polynomial theorem](Entry21/Main.lean).
+- **Analytic functions.** The order of summation matters. The proofs give [conditions for uniform convergence](Entry21/Uniform.lean) and a [Gaussian counterexample](Entry21/Counter.lean) where the first stage diverges even though grouping by derivative order gives a finite answer.
+
+The [53 machine-checked theorems](Audit.lean) verify the mathematics under this reading. The historical interpretation remains open. If you know of an earlier explanation, please [share a reference](https://github.com/chosoii/ramanujan-entry-21/issues/new).
 
 ## Reproduce the checks
 
