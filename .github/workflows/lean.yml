@@ -1,0 +1,26 @@
+name: Check Entry 21
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install Elan
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y elan
+          elan toolchain install "$(cat lean-toolchain)"
+      - name: Fetch Mathlib and compile
+        run: |
+          lake exe cache get
+          lake build Entry21
+      - name: Audit proofs and run rational checks
+        run: |
+          lake env lean -DwarningAsError=true Audit.lean > "$RUNNER_TEMP/audit.txt"
+          python3 scripts/audit.py "$RUNNER_TEMP/audit.txt"
+          python3 scripts/verify.py
