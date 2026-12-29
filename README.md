@@ -49,6 +49,13 @@ The formalization proves the sufficient open-disk estimate. It makes no general 
 
 The [verification notes](verification/README.md) record the local build procedure. Lean verifies the propositions in the source code. Historical intent, priority and the fidelity of the translation to the manuscript require independent review.
 
-## Review status
+## Contributions and review status
 
-Prepared with ChatGPT. No claim of first discovery, endorsement or peer review. The paper records the earlier search. The dated supplement adds the subsequent citation review. The manuscript image is credited in the paper. No public license or individual authorship attribution has been selected. Review image reuse and attribution before public release.
+- **Research initiated and directed by Alexander Smallwood.** He set the research question, requested a literature search and formal verification, and directed publication of this draft.
+- **Mathematical research, reconstruction, writing and formalization by OpenAI’s ChatGPT.** The AI agent examined the manuscript and literature, developed the proposed interpretation and proofs, wrote the note and Lean code, and prepared the computational checks.
+- **Formal verification by Lean 4 with Mathlib.** [GitHub Actions](https://github.com/chosoii/ramanujan-entry-21/actions/runs/52631995171) compiled the proofs and checked the axiom reports for 53 theorems. This checks the formal statements under their assumptions.
+- **Independent academic review is pending.** No claim of priority or endorsement is made.
+
+Berndt and Evans already proved the centered-moment expansion in equation (59) of their 1983 paper. The historical question is whether the derivative reading explains the particular recursion on page 87 and whether anyone has recorded that connection before. The [literature review](docs/literature.md) documents the search and its limits. References and corrections are welcome through GitHub Issues.
+
+The manuscript image is credited in the paper. No public license has been selected.
