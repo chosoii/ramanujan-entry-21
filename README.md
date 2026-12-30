@@ -15,7 +15,7 @@ This AI-assisted research project tests one interpretation. If the superscripts 
 
 ## What the formal proofs establish
 
-Start with `identify`, `polynomial`, `analytic`, `recursion` and `uniform` for natural n. For the new results, see [complexPolynomial and finitePolynomial](Entry21/Extension.lean), [entry21Complex](Entry21/Normalization.lean) and [complexEntire](Entry21/Entire.lean).
+Start with `identify`, `polynomial`, `analytic`, `recursion` and `uniform` for natural n. For the stage-by-stage polynomial proof with complex n, see [polynomialStep](Entry21/PolynomialStep.lean). For the other results, see [complexPolynomial and finitePolynomial](Entry21/Extension.lean), [entry21Complex](Entry21/Normalization.lean) and [complexEntire](Entry21/Entire.lean).
 
 - **Complex exponent.** For 0 < x < 1, every complex n and every complex polynomial P, the stages at z stabilize to the sum of P(z+k−np) with weights binom(n,k)xᵏ/(1+x)ⁿ over k ≥ 0. The weights can be signed or complex.
 - **Entire functions with complex n.** Grouping by derivative order works when the derivative norms at z are bounded by C Bᵐ for nonnegative C,B and x exp(B) < 1. This is a sufficient condition. The separate written-order theorem below concerns natural n.
@@ -59,6 +59,7 @@ The residue of the first derivative is absorbed in the shift u = nx/(1+x). Index
 | [Examples](Entry21/Examples.lean) | rationalTaylor, rationalFailure, rationalValue | The rational example diverges at full scale and its finite average equals 421/765 |
 | [Weights](Entry21/Weights.lean) | rawSummable, massAdd, shiftedPowers | Absolute summability, Vandermonde convolution and polynomial dependence on the exponent |
 | [Extension](Entry21/Extension.lean) | factorNotation, complexMoment, complexPolynomial, realParameter, finitePolynomial | Product of the derivative factors evaluated on a Mathlib polynomial via Taylor coefficients |
+| [PolynomialStep](Entry21/PolynomialStep.lean) | polynomialStart, polynomialStep, polynomialAverage | Equation (1) evaluated at each stage using the iterated polynomial derivative of the previous stage, then the weighted sum |
 | [Normalization](Entry21/Normalization.lean) | complexBinomial, entry21Complex | Normalization by a differential equation and the unnormalized identity at the center |
 | [Entire](Entry21/Entire.lean) | expTail, complexEntire | Absolute interchange over the infinite lattice |
 

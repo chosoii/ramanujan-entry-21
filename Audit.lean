@@ -92,3 +92,8 @@ import Entry21
 #print axioms Entry21.entry21Complex
 #print axioms Entry21.expTail
 #print axioms Entry21.complexEntire
+#print axioms Entry21.polynomialStart
+#print axioms Entry21.polynomialEval
+#print axioms Entry21.polynomialDerivatives
+#print axioms Entry21.polynomialStep
+#print axioms Entry21.polynomialAverage

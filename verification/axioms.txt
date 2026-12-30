@@ -90,3 +90,8 @@
 'Entry21.entry21Complex' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Entry21.expTail' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Entry21.complexEntire' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Entry21.polynomialStart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Entry21.polynomialEval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Entry21.polynomialDerivatives' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Entry21.polynomialStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Entry21.polynomialAverage' depends on axioms: [propext, Classical.choice, Quot.sound]

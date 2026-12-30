@@ -6,7 +6,7 @@ trap 'rm -rf "$out"' EXIT
 mkdir "$out/Entry21"
 export LEAN_PATH="$out:${LEAN_PATH:-}"
 lean --version
-for name in Base Log Test Stages Limit Radius Written Counter Main Uniform ComplexStage Derivatives Notation Continue Examples Weights Extension Normalization Entire; do
+for name in Base Log Test Stages Limit Radius Written Counter Main Uniform ComplexStage Derivatives Notation Continue Examples Weights Extension Normalization Entire PolynomialStep; do
   echo "Checking $name"
   lean -DwarningAsError=true -o "$out/Entry21/$name.olean" "Entry21/$name.lean"
 done
