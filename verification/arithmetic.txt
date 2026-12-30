@@ -1,1 +1,2 @@
 156 monomials and centered moments verified, plus both examples.
+21 degree-six tests, 1250 terms, 85 decimal digits, max absolute discrepancy 1.849e-77

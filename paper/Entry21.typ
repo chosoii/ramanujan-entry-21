@@ -1,8 +1,8 @@
-#set document(title: "Reading Ramanujan’s binomial recursion", author: "Research draft prepared with ChatGPT")
+#set document(title: "Reading Ramanujan’s binomial recursion", author: "Alexander Smallwood (research direction) and OpenAI ChatGPT (research, writing and Lean proofs)")
 #let ink=rgb("#172b40")
 #let teal=rgb("#09685f")
 #let tag(body)=text(font:"DejaVu Sans",size:8pt,weight:"bold",fill:teal,tracking:0.65pt,body)
-#set page(paper:"us-letter",margin:(x:0.91in,top:0.91in,bottom:0.87in),header:context [#tag[MATHEMATICAL NOTE] #h(1fr) #tag[NOTEBOOK II   /   VII.21] #v(3pt)#line(length:100%,stroke:0.5pt+teal)],footer:context [#line(length:100%,stroke:0.4pt+teal) #v(3pt)#tag[RESEARCH DRAFT    /    29 DECEMBER 2026] #h(1fr) #tag[#counter(page).display("1 / 1",both:true)]])
+#set page(paper:"us-letter",margin:(x:0.91in,top:0.91in,bottom:0.87in),header:context [#tag[MATHEMATICAL NOTE] #h(1fr) #tag[NOTEBOOK II   /   VII.21] #v(3pt)#line(length:100%,stroke:0.5pt+teal)],footer:context [#line(length:100%,stroke:0.4pt+teal) #v(3pt)#tag[ALEXANDER SMALLWOOD  ·  DIRECTION     /     CHATGPT  ·  RESEARCH AND WRITING] #h(1fr) #tag[#counter(page).display("1 / 1",both:true)]])
 #set text(font:"Libertinus Serif",size:12pt,fill:ink)
 #set par(leading:0.58em,justify:true)
 #show heading.where(level:1): set text(size:20pt,fill:ink)
@@ -13,7 +13,7 @@
 #v(3pt)
 #text(size:15pt,fill:teal)[Derivative orders, exponential substitution and convergence]
 #v(10pt)
-*Abstract.* Entry 21 in Chapter VII of Ramanujan’s second notebook gives a binomial sum and a sequence of functions. Berndt and Evans left the connection between them unexplained. Reading the handwritten superscripts as derivative orders, we obtain a product of differential operators. Ramanujan’s exponential test identifies its coefficients with centered binomial moments. This proves the polynomial identity and recovers the published analytic corollary when terms are collected by derivative order. We also prove convergence in the written order under a growth bound and exhibit failure even for an entire function. We make no claim of priority.
+*Abstract.* Entry 21 in Chapter VII of Ramanujan’s second notebook gives a binomial sum and a sequence of functions. Berndt and Evans left the connection between them unexplained. Reading the handwritten superscripts as derivative orders, we obtain a product of differential operators. Ramanujan’s exponential test identifies its coefficients with centered binomial moments. This proves the polynomial identity and recovers the published analytic corollary when terms are collected by derivative order. We also prove convergence in the written order under a growth bound and exhibit failure even for an entire function. We extend the polynomial reading to complex exponents and relate it to known Apostol–Euler formulas.
 
 = 1. Evidence on page 87
 The manuscript #link("https://ramanujan.sirinudi.org/Volumes/02/p0087.djvu")[scan of page 87] shows consecutive orders $r, 2r, 3r$ in a series. Below it, Ramanujan suggests substituting $e^(a z)$ or following Chapter III, Entry 10. The corollary on the same page displays a second derivative. Together these clues motivate the following reading.
@@ -70,21 +70,58 @@ Take $phi(z)=exp(lambda (z-u)^2)$ with $lambda>0$. Since $c_2=n p(1-p)/2>0$, the
 $ phi_2(u)=sum_(j>=0) binom(2j,j) (lambda c_2)^j. $
 As $binom(2j,j) tilde.op 4^j/sqrt(pi j)$ by Stirling’s formula, this diverges for $4 lambda c_2 >= 1$. With $n=3$, $x=1/2$, $lambda=1$, we have $c_2=1/3$. The grouped answer is the finite number $(8e+12+6e+e^4)/27$ by Theorem 2. Thus even an infinite Taylor radius cannot guarantee the written recursion converges.
 #pagebreak()
-= 5. Literature and attribution
+= 5. Real and complex exponents
+Berndt and Evans [2, p. 90] already state that (59) holds for positive real $n$ and polynomial input when $p<1/2$. Their question about more general conditions motivates the following formulation. Throughout this section $0<x<1$, equivalently $0<p<1/2$, and $n in CC$. Keep $p,u,P_s,c_r$ from §2. Use $(1+x)^n=exp(n log(1+x))$ with the real logarithm. Put
+$ b_0=1, quad b_(k+1)=b_k x (n-k)/(k+1), quad w_k=b_k/(1+x)^n. $
+These weights sum to one by the generalized binomial theorem [6]. They can be signed or complex. For example, at $n=-1$ they are $(1+x)(-x)^k$.
+#boxnote[*Theorem 4.* For every complex polynomial $phi$ of degree $d$ and every $z in CC$, the recursion (1) stabilizes after all orders through $d$ have been applied, with
+$ phi_infinity(z)=sum_(k>=0) w_k phi(z+k-u). quad "(6)" $
+In particular $sum_(k>=0)b_k phi(k)=(1+x)^n phi_infinity(u)$.]
+*Proof.* Apart from terminating cases, $abs(b_(k+1)/b_k) -> x$. Thus any fixed polynomial factor preserves absolute convergence. For $abs(a)<log(1/x)$ the series below and all fixed derivatives converge locally uniformly by the same test on smaller closed disks. With $F$ as in §2, [6] gives
+$ sum_(k>=0)w_k e^(a(z+k-u)) = e^(a z) exp(n(F(a)-F(0)-p a)). $
+Here the logarithm is defined by its series in $x e^a$ and agrees with the real value at zero. The right side is exactly the exponential test (2) times $e^(a z)$. Equating Taylor coefficients proves (6) on monomials, hence on polynomials. #h(1fr) $square$
+== A second proof used in Lean
+Write $M_m(n,t)=sum_k w_k(n)(k+t)^m$. Shifting the index gives $k w_k(n)=n p w_(k-1)(n-1)$ for $k>=1$, so
+$ M_(m+1)(n,t)=t M_m(n,t)+n p M_m(n-1,t+1). $
+Starting at $M_0=1$, this proves polynomial dependence on $n$ for any polynomial shift $t=t(n)$. Each fixed stage coefficient is polynomial in $n$ as well. For $t=-n p$, equality with $m! h_m$ on all natural numbers therefore suffices. This argument uses polynomial uniqueness. The natural numbers have no finite accumulation point.
+#pagebreak()
+= 6. Analytic scope and prior work
+#boxnote[*Theorem 5.* Let $n,z in CC$ and $0<x<1$. Suppose $phi$ is entire and $abs(phi^((m))(z)) <= C B^m$ for all $m>=0$, where $C,B>=0$ and $x e^B < 1$. Then
+$ sum_(m>=0) h_m phi^((m))(z)=sum_(k>=0)w_k phi(z+k-u). $
+Both series converge absolutely. The coefficients $h_m$ refer to grouping by total derivative order.]
+*Proof.* By (6) applied to shifted powers, $m! h_m=sum_k w_k(k-u)^m$. After substitution the sum of absolute values is bounded by
+$ C sum_k abs(w_k) exp(B abs(k-u)) <= C e^(B abs(u)) sum_k abs(w_k) e^(B k). $
+The last sum terminates or has limiting ratio $x e^B<1$. Interchange the sums and apply Taylor’s theorem at $z$ to finish. #h(1fr) $square$
+
+*Why a bound matters.* For $n=-1$ and $phi(y)=e^(B y)$ with $B=log(1/x)$, each weighted sample has the same nonzero modulus at fixed $z$. Thus the sampling series fails even though the input is entire. This example rules out a universal closed endpoint. Theorem 5 does not assert that every individual input needs this bound or establish a complex-parameter analogue of the written-order limit in §4.
+== Relationship to Apostol–Euler polynomials
+Luo [7, Definition 1.3 and equation (2.9)] uses the generating function
+$ (2/(1+lambda e^a))^alpha e^(t a)
+   = sum_(m>=0) cal(E)_m^((alpha))(t;lambda) a^m/(m!). $
+Take $alpha=-n$, $lambda=x$ and $t=z-u$. Comparing at zero gives
+$ sum_(k>=0) w_k (k+z-u)^m
+    = (2/(1+x))^n cal(E)_m^((-n))(z-u;x). $
+Indeed $(-n)_k (-x)^k/k! = b_k$ for the rising factorial. For the shifts excluded in Luo’s zeta notation, both sides here are polynomials in the shift, giving the same identity by continuation. We use only the convergent expansion inside $0<x<1$.
+
+This is direct prior work for the weighted powers. The question left for historical review is whether the sequence of derivative orders in (1) was previously identified with this multiplier for VII.21.
+
+#pagebreak()
+= 7. Literature and attribution
 *What the sources establish.* Ramanujan gives the series and the exponential test in [1]. Berndt and Evans [2] explicitly separate the unexplained recursion from the binomial average, which they take as a definition. Their equation (59) proves the analytic expansion using centered moments. Berndt repeats that treatment in [3]. These two accounts are related evidence, not independent discoveries.
 
 Yu [4] generalizes the asymptotic analysis in Chapter III, Entry 10, including binomial examples. His large-parameter problem differs from identifying the recursion for a fixed $n$. Exponentials of differential operators built from cumulants are standard. For example, [5] gives a related formal expansion for densities with the derivative sign appropriate to that setting.
 == Search scope and limitations
 The public search covered variants of “Chapter 7” and “Chapter VII” with “Entry 21,” the 1983 article title, the editors’ wording, and terms including binomial expectation, cumulants, umbral calculus, Bernstein polynomials and corrections. Searches included results targeting arXiv, MathOverflow, Springer, AMS and zbMATH. The primary comparison was between the manuscript and the two published treatments.
 
-No later source located explicitly identifies the handwritten orders $r,2r,3r$ with successive derivative orders and derives (1)–(3) for this entry. Public indexing of formulas is incomplete. An OpenAlex query was rate-limited. No comprehensive MathSciNet, zbMATH or forward-citation audit was completed. Unpublished communications were outside the search. Priority remains undetermined.
+No source located explicitly identifies the handwritten orders $r,2r,3r$ with successive derivative orders and derives (1)–(3) for this entry. Public indexing of formulas is incomplete. An OpenAlex query was rate-limited. The repository records a partial zbMATH and citation search. Unpublished communications were outside the search. Priority remains undetermined.
 == References and primary material
-#set text(size:11pt)
+#set text(size:10pt)
 #let ref(n,b)=block(inset:(left:22pt),above:6pt,below:6pt,[#place(top+left,dx:-22pt)[#text(fill:teal)[\[#n\]]]#b])
 #ref(1)[S. Ramanujan. #link("https://ramanujan.sirinudi.org/html/unpublished_notebooks.html")[*Notebooks of Srinivasa Ramanujan*], facsimile, Tata Institute of Fundamental Research, Bombay, 1957. Second notebook, Ch. VII, p. 87, Entry 21. #link("https://ramanujan.sirinudi.org/Volumes/02/p0087.djvu")[Individual DjVu scan].]
 #ref(2)[B. C. Berndt and R. J. Evans. #link("https://mathweb.ucsd.edu/~revans/Chapter7.pdf#page=23")[Chapter 7 of Ramanujan’s second notebook]. _Proc. Indian Acad. Sci. (Math. Sci.)_ *92* (1983), 67–96. See pp. 89–90, equations (57)–(59).]
 #ref(3)[B. C. Berndt. #link("https://sites.math.rutgers.edu/~zeilberg/akherim/berndt1985.pdf#page=184")[_Ramanujan’s Notebooks_, Part I]. Springer, 1985, pp. 173–174, equations (21.1)–(21.3).]
 #ref(4)[Y. Yu. #link("https://doi.org/10.1007/s11139-009-9169-x")[On an asymptotic series of Ramanujan]. _Ramanujan Journal_ *20* (2009), 179–188.]
 #ref(5)[E. Benhamou. #link("https://www.scienpress.com/uploadfiles/article_edgeworth.pdf")[Gram Charlier and Edgeworth expansion for sample variance]. Online manuscript, §2, equations (2.2)–(2.5).]
-#v(7pt)
-#tag[PREPARED WITH CHATGPT   /   NOT PEER REVIEWED]
+#ref(6)[NIST Digital Library of Mathematical Functions. #link("https://dlmf.nist.gov/4.6.E7")[§4.6, equation (4.6.7)], generalized binomial expansion.]
+#ref(7)[Q.-M. Luo. #link("https://doi.org/10.2298/AADM0902336L")[Some formulas for Apostol-Euler polynomials associated with Hurwitz zeta function at rational arguments]. _Appl. Anal. Discrete Math._ *3* (2009), 336–346, esp. pp. 338–339.]
+#boxnote[Alexander Smallwood initiated and directed the project. OpenAI’s ChatGPT conducted the research, wrote the note and developed the Lean proofs. A review by Anthropic’s Claude suggested testing noninteger parameters. Independent scholarly review is pending. #link("https://github.com/chosoii/ramanujan-entry-21")[Code and verification record]. Original text under #link("https://creativecommons.org/licenses/by/4.0/")[CC BY 4.0], excluding the facsimile and third-party material.]
